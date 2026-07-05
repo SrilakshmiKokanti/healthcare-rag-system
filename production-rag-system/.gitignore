@@ -1,0 +1,18 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+
+# Data (generated)
+data/vector_store/
+data/bm25_corpus.json
+
+# Eval outputs
+eval/eval_results.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

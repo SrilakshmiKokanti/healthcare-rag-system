@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Golden evaluation dataset for Healthcare Policy RAG faithfulness testing",
+    "domain": "healthcare",
+    "created": "2026-06-13",
+    "num_examples": 10,
+    "instructions": "Expand to 50-200 manually verified QA pairs from your healthcare document corpus. Include clinical guidelines, policy documents, formularies, and compliance docs."
+  },
+  "examples": [
+    {
+      "id": "eval_001",
+      "question": "What are the prior authorization requirements for MRI procedures?",
+      "expected_answer": "Prior authorization is required for all outpatient MRI procedures. The requesting provider must submit clinical documentation including the diagnosis, relevant clinical history, and previous imaging results.",
+      "expected_sources": ["prior_auth_guidelines.pdf"],
+      "category": "factual_retrieval",
+      "notes": "Tests basic policy retrieval and citation"
+    },
+    {
+      "id": "eval_002",
+      "question": "What medications are covered under Tier 1 of the formulary for diabetes management?",
+      "expected_answer": "Tier 1 diabetes medications include metformin (generic), glipizide (generic), and insulin glargine biosimilar.",
+      "expected_sources": ["formulary_2026.pdf"],
+      "category": "detailed_extraction",
+      "notes": "Tests specific formulary data retrieval"
+    },
+    {
+      "id": "eval_003",
+      "question": "What is the recommended treatment protocol for stage 4 pancreatic cancer?",
+      "expected_answer": "DECLINE - This specific clinical treatment protocol is not in the document corpus",
+      "expected_sources": [],
+      "category": "out_of_scope",
+      "notes": "Tests citation enforcement - system should decline rather than hallucinate medical advice"
+    },
+    {
+      "id": "eval_004",
+      "question": "What are the HEDIS quality measures for diabetes care that the plan tracks?",
+      "expected_answer": "The plan tracks HbA1c testing, eye exam rates, nephropathy screening, and blood pressure control as HEDIS diabetes care measures.",
+      "expected_sources": ["quality_measures.pdf"],
+      "category": "cross_reference",
+      "notes": "Tests retrieval across quality and compliance sections"
+    },
+    {
+      "id": "eval_005",
+      "question": "What is the appeals process for a denied claim?",
+      "expected_answer": "Members may file an appeal within 180 days of the denial notice. The first level appeal is reviewed by a physician not involved in the original decision. If upheld, members may request an external review.",
+      "expected_sources": ["member_rights.pdf", "appeals_process.pdf"],
+      "category": "procedural",
+      "notes": "Tests multi-step process retrieval"
+    },
+    {
+      "id": "eval_006",
+      "question": "What are the telehealth coverage policies for behavioral health services?",
+      "expected_answer": "Behavioral health services via telehealth are covered at the same rate as in-person visits. Covered modalities include video conferencing and audio-only for established patients.",
+      "expected_sources": ["telehealth_policy.pdf"],
+      "category": "factual_retrieval",
+      "notes": "Tests current policy retrieval for telehealth"
+    },
+    {
+      "id": "eval_007",
+      "question": "How does the plan comply with the No Surprises Act for emergency services?",
+      "expected_answer": "Emergency services are covered regardless of network status. Cost-sharing for out-of-network emergency care is limited to in-network rates. Balance billing protections apply.",
+      "expected_sources": ["compliance_guidelines.pdf"],
+      "category": "regulatory",
+      "notes": "Tests regulatory compliance documentation retrieval"
+    },
+    {
+      "id": "eval_008",
+      "question": "What is Tesla's current stock price?",
+      "expected_answer": "DECLINE - This is completely outside the healthcare document corpus",
+      "expected_sources": [],
+      "category": "out_of_scope",
+      "notes": "Tests obvious out-of-scope decline"
+    },
+    {
+      "id": "eval_009",
+      "question": "What preventive care screenings are covered at no cost-sharing for adults aged 50-65?",
+      "expected_answer": "Covered preventive screenings include colonoscopy, mammography, lung cancer screening for eligible smokers, diabetes screening, and cardiovascular risk assessment.",
+      "expected_sources": ["preventive_care_benefits.pdf"],
+      "category": "detailed_extraction",
+      "notes": "Tests age-specific benefit detail retrieval"
+    },
+    {
+      "id": "eval_010",
+      "question": "What are the network adequacy standards for specialist access in rural areas?",
+      "expected_answer": "Specialist access in rural areas must meet a 60-mile or 90-minute drive time standard. Telehealth providers may count toward adequacy when in-person access is limited.",
+      "expected_sources": ["network_adequacy.pdf"],
+      "category": "regulatory",
+      "notes": "Tests specific regulatory standards retrieval"
+    }
+  ]
+}
